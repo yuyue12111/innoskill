@@ -1,6 +1,6 @@
 # web
 
-InnoSkill 前端。技术栈按 `docs/06`，接口契约是 `docs/03`。
+EdillHub 前端（仓库名 innoskill）。技术栈按 `docs/06`，接口契约是 `docs/03`。
 
 ## 命令
 

@@ -209,15 +209,17 @@ describe("标签(03 §1.7)", () => {
 
   it("搜索传多个标签须同时满足", async () => {
     const t = setup();
-    await t.upload(weatherPackage(), { user: "alice", tags: "teaching,primary" });
+    await t.upload(weatherPackage(), { user: "alice", tags: "teaching,primary,science" });
     await t.upload(makeZip({ "SKILL.md": skillMd({ name: "Calendar", description: "日历" }) }), {
       user: "alice",
-      tags: "teaching,junior",
+      tags: "teaching,junior,math",
     });
     const slugs = async (tags: string) =>
       (await json(await t.get(`/api/skills?tags=${tags}`))).items.map((i: { slug: string }) => i.slug).sort();
     expect(await slugs("teaching")).toEqual(["calendar", "weather"]);
     expect(await slugs("teaching,primary")).toEqual(["weather"]);
+    expect(await slugs("math")).toEqual(["calendar"]);
+    expect(await slugs("primary,math")).toEqual([]);
   });
 
   it("词表外的值:上传 400,搜索 400", async () => {
