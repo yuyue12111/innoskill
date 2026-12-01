@@ -76,7 +76,7 @@ try {
     const r = await upload(pkg("Weather", "查询天气预报", "1.0.0"), alice, { tags: "teaching,primary" });
     assert.equal(r.status, 201, JSON.stringify(r.json));
     assert.deepEqual(r.json.tags, ["teaching", "primary"]);
-    assert.equal((await upload(pkg("Calendar", "日历和日程安排", "1.0.0"), alice, { tags: "teaching,junior" })).status, 201);
+    assert.equal((await upload(pkg("Calendar", "日历和日程安排", "1.0.0"), alice, { tags: "teaching,junior,math" })).status, 201);
     await new Promise((r) => setTimeout(r, 300)); // 索引在提交后异步重建
   });
 
@@ -87,6 +87,7 @@ try {
   await step("搜索:多个标签须同时满足", async () => {
     assert.deepEqual(slugs(await req("GET", `/api/skills?user_id=${alice}&tags=teaching`)), ["calendar", "weather"]);
     assert.deepEqual(slugs(await req("GET", `/api/skills?user_id=${alice}&tags=teaching,primary`)), ["weather"]);
+    assert.deepEqual(slugs(await req("GET", `/api/skills?user_id=${alice}&tags=junior,math`)), ["calendar"]);
   });
 
   await step("搜索:三种排序", async () => {

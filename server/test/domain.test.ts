@@ -100,6 +100,10 @@ describe("parseTags(03 §1.7)", () => {
     expect(parseTags("")).toEqual([]);
   });
 
+  it("三组(场景、学段、学科)都在词表里", () => {
+    expect(parseTags("teaching,primary,math")).toEqual(["teaching", "primary", "math"]);
+  });
+
   it("词表外的值 → 400", () => {
     expect(codeOf(() => parseTags("teaching,writing"))).toBe("BAD_REQUEST");
   });

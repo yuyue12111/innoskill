@@ -1,5 +1,4 @@
-// 03 §1.7 标签词表。接口里只传 key，中文名由前端按本表显示
-// 学科组是前端先行：03 还没有，后端加之前选学科会被 400（见 docs/前端改版-后端待办.md）
+// 03 §1.7 标签词表（场景、学段、学科）。接口里只传 key，中文名由前端按本表显示；改表要和后端 server/src/domain/tags.ts 一起改
 export const SCENES = [
   { key: 'teaching', label: '教学' },
   { key: 'learning', label: '学习' },
