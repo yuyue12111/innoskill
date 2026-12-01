@@ -25,7 +25,7 @@ export function AppLayout() {
         <Container className="flex min-h-16 flex-wrap items-center gap-x-8 gap-y-2">
           <Link to="/" className="focus-ring flex shrink-0 items-center gap-2 rounded-control text-xl font-extrabold tracking-[-0.01em]">
             <img src={logoUrl} alt="" className="h-[26px] w-auto" />
-            InnoSkill
+            EduHub
           </Link>
           <nav aria-label="主导航" className="flex shrink-0 gap-6 self-stretch whitespace-nowrap">
             {NAV.map(({ to, label, end }) => (

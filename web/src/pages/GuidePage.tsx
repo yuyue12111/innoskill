@@ -54,15 +54,15 @@ const Code = ({ children }: { children: ReactNode }) => (
 const CHAPTERS: Chapter[] = [
   {
     id: 'intro',
-    title: 'InnoSkill 简介',
+    title: 'EduHub 简介',
     topics: [
       {
         id: 'what',
-        title: 'InnoSkill 是什么',
+        title: 'EduHub 是什么',
         body: (
           <>
             <p>
-              InnoSkill 是面向老师、学生和学校管理者的 <strong>教育 AI 技能分发平台</strong>。一个技能（Skill）就是写给 AI
+              EduHub 是面向老师、学生和学校管理者的 <strong>教育 AI 技能分发平台</strong>。一个技能（Skill）就是写给 AI
               助手的一份「做事方法」，再加上它需要的模板、示例和资料——比如「按单元目标出一份分层练习」「给作文写分项评语」。AI
               助手装上它，就会按这套方法来做。
             </p>
